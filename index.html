@@ -2,7 +2,7 @@
 <html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#1e1a32">
 <!-- 배포할 때마다 dig-release 숫자를 올리면 기존 접속자가 자동으로 업데이트됩니다. -->
-<meta name="dig-release" content="2026121702"><title>땅파서 건물주</title>
+<meta name="dig-release" content="2026121703"><title>땅파서 건물주</title>
 <style>*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
 :root{--ink:#161630;--deep:#282744;--gold:#ffde51;--gap:clamp(8px,1.3vw,20px);--hud:clamp(42px,6.5dvh,62px)}
 body{margin:0;background:var(--ink);font-family:'Malgun Gothic','Apple SD Gothic Neo',system-ui,sans-serif;color:white;font-weight:900;user-select:none;-webkit-user-select:none;overflow:hidden;overscroll-behavior:none;letter-spacing:-.045em}
@@ -86,7 +86,6 @@ header{gap:5px}#wallet{min-width:94px;font-size:16px;gap:4px}#wallet small{font-
 @media(max-height:690px){.label i{width:16px;left:-8px;top:-8px;transform:rotate(-18deg)}}
 @media(max-height:480px){.label i{display:none}}
 
-
 #gearSheet{font-size:16px;letter-spacing:-.04em;line-height:1.3}
 #gearSheet .g-balance{display:flex;align-items:center;gap:6px;position:absolute;right:68px;top:23px;color:#ffeb86;font-variant-numeric:tabular-nums}
 #gearSheet .g-balance i{width:22px}
@@ -121,12 +120,12 @@ body,canvas,button{-webkit-touch-callout:none}button{touch-action:manipulation}
 #profile{color:#ffe477}#dot{background:#ffc15d;height:9px;width:9px;flex-shrink:0;border-radius:50%}#dot.on{background:#68f5be;box-shadow:0 0 6px #44ffad99}#status{color:#d4deff;font-size:13px}
 #who{max-width:16vw;overflow:hidden;text-overflow:ellipsis}#who:after{content:' ✎';color:#bcbadb;font-size:13px}
 #social #talk{color:#eaf9ff;background:#3f518a;box-shadow:inset 0 2px #7785c1,0 2px #111128;border-radius:7px;padding:0 12px;position:relative}
-#talk.unread:after{content:'';position:absolute;top:1px;right:0;width:8px;height:8px;background:#ff5d5b;border-radius:50%;border:1px solid #401630}
+
 #social #raid{color:#8eefff;font-variant-numeric:tabular-nums}#raid.hot{color:#ffdc56!important}
-#gem{width:24px}#gem canvas{width:100%}#preview{position:absolute;left:var(--gap);top:calc(var(--hud) + max(var(--gap),env(safe-area-inset-top)) + 7px);pointer-events:none;z-index:6;max-width:min(95%,480px)}
+#gem{width:24px}#gem canvas{width:100%}
 .line{font-size:15px;line-height:1.45;letter-spacing:-.03em;overflow-wrap:anywhere;word-break:break-word;color:#fff;font-weight:600;padding:4px 8px}
 .line b{color:#7df7d0;margin-right:7px}.line.mine b{color:#ffda58}.line time{color:#b9c1db;font-size:12px;margin-left:8px}
-#preview .line{background:#101126dc;border-radius:6px;max-width:100%;width:max-content;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;box-shadow:0 1px 0 #10112677;margin:0 0 3px}
+
 #game{grid-template-columns:minmax(0,1fr)}
 #social,#profile,#who,#raid,#clock,#chatHead,#chatForm{min-width:0}
 #social{padding-left:max(6px,env(safe-area-inset-left));padding-right:max(6px,env(safe-area-inset-right))}
@@ -134,24 +133,21 @@ body,canvas,button{-webkit-touch-callout:none}button{touch-action:manipulation}
 #talk>*{pointer-events:none}
 #clock,#chatHead{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #chatBox[hidden]{display:none!important}
-#chatBox{position:fixed;left:0;right:0;bottom:0;margin:0 auto;width:min(600px,100%);background:#191933fa;border:2px solid #0e0e22;border-radius:11px 11px 0 0;z-index:8;padding:5px max(8px,env(safe-area-inset-right)) calc(8px + var(--safeChat,env(safe-area-inset-bottom))) max(8px,env(safe-area-inset-left));box-shadow:inset 0 2px #787498}
+
 #chatForm #chat{flex:1 1 0%;font-size:16px;letter-spacing:0;-webkit-text-fill-color:#191933;caret-color:#162344;border-radius:7px}
 #chatForm button{min-height:42px;flex:none}
 #chatBox button{-webkit-appearance:none;appearance:none}
 #chatBox #messages{touch-action:pan-y}
 #chatBox #messages *{touch-action:pan-y}
 #chatBox #fold{min-width:35px}
-#chatBox #peek{font-weight:700}
-#preview{width:calc(100% - 2 * var(--gap));left:max(var(--gap),env(safe-area-inset-left));top:calc(var(--hud) + max(var(--gap),env(safe-area-inset-top)) + 8px);isolation:isolate}
-#preview .line{display:block;width:fit-content;max-width:100%;white-space:normal;overflow-wrap:anywhere;line-height:20px;max-height:48px;background:#11122bf2;box-shadow:0 2px #12112880,inset 0 1px #ffffff28}
-#preview .line.mine{border-left:3px solid #ffda58}
+
 .line .delivery{font-size:12px;letter-spacing:0;color:#ffdf8a;margin-right:6px}
 .line .delivery.failed{color:#ffaaa8}
 .line .retryChat{font-size:13px;border:0;color:#fff0bd;background:#494260;border-radius:6px;padding:6px 8px;margin-left:5px}
-@media(max-width:375px){#chatTop{gap:3px;font-size:14px}#chatTop #peek{font-size:12px}#chatForm button{padding:0 10px}}
+@media(max-width:375px){#chatTop{gap:3px;font-size:14px}#chatForm button{padding:0 10px}}
 #chatTop,#chatForm{display:flex;align-items:center;gap:7px}
 #chatTop{height:34px}#chatTop strong{margin-right:auto;color:#91f4dc}#chatTop #fold{font-size:24px}
-#chatTop #peek{font-size:13px;color:#e2e2f9}
+
 #messages{height:clamp(54px,19dvh,183px);overflow-y:auto;margin:4px auto 8px;overscroll-behavior:contain;background:#0f0e2050;border-radius:6px}
 #chatForm input,#content input{width:100%;min-width:0;font:600 16px system-ui;padding:10px 9px;user-select:text;-webkit-user-select:text;background:#f6f5ff;color:#1b1836;border:1px solid #9ca8e0;border-radius:7px}
 #chatForm button{color:#251c31;background:#ffdf58;align-self:stretch;border-radius:7px;padding:0 14px;border:0}
@@ -175,8 +171,77 @@ html,body,#game,#game *:not(input):not(textarea){-webkit-touch-callout:none;-web
 #controls button{appearance:none;-webkit-appearance:none}
 #controls button *{pointer-events:none}
 #game input,#game textarea{touch-action:manipulation;-webkit-user-select:text;user-select:text;-webkit-touch-callout:default}
+
+/* The chat log is part of the playing field. Neither the mine nor the controls own its touches. */
+#game{grid-template-rows:auto minmax(0,45fr) auto minmax(0,55fr) auto;--chatH:40px}
+#town header{padding-top:var(--gap)}
+#fieldFeed{position:relative;min-width:0;z-index:6;padding:calc(5px + env(safe-area-inset-top)) max(8px,env(safe-area-inset-right)) 5px max(8px,env(safe-area-inset-left));background:#191a31;border-bottom:2px solid #414361;letter-spacing:-.025em}
+#feedInner{max-width:1030px;margin:auto;min-height:32px;display:flex;align-items:center;gap:10px}
+#feedLabel{align-self:stretch;display:flex;gap:5px;align-items:center;justify-content:center;min-width:64px;padding:0 10px 0 2px;border-right:1px solid #454767;color:#88ebdb;font-size:14px;font-weight:800}
+#feedLabel svg{width:17px;height:auto}
+#feedInner.history #feedLabel{flex-direction:column;gap:2px}
+#liveLines{flex:1 1 auto;min-width:0;overflow:hidden;line-height:1.35}
+#liveLines .line,#liveLines .emptyChat{display:flex;align-items:baseline;min-width:0;gap:7px;padding:1px 0;line-height:1.35;font-size:clamp(14px,1.84dvh,17px);font-weight:600;letter-spacing:-.02em;white-space:nowrap}
+#liveLines .line b{flex:none;margin:0;max-width:32%;overflow:hidden;text-overflow:ellipsis;font-weight:850}
+#liveLines .line .words{display:block;min-width:0;white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
+#liveLines .line .delivery{flex:none;margin:0}
+#liveLines .line:not(:last-child) .words,#liveLines .emptyChat{color:#c3cbe0}
+#liveLines .line:last-child .words{color:#fff}
+#liveLines .line.fresh{animation:chatUp .16s ease-out}
+@keyframes chatUp{from{transform:translateY(8px);opacity:.65}to{transform:translateY(0);opacity:1}}
+#liveLines .line{cursor:pointer}
+#chatBox{position:absolute;bottom:calc(100% + 6px);left:0;right:0;margin:auto;padding:3px 7px 0;background:#191933fa;border:2px solid #0e0e22;border-radius:11px;box-shadow:inset 0 2px #787498}
+#chatNotice{position:absolute;bottom:calc(100% + 6px);left:0;right:0;text-align:center;padding:6px 9px;background:#201c36;color:#ffdf75;font-size:14px;border:1px solid #545379;border-radius:6px;pointer-events:none}
+#chatBox[hidden],#chatNotice[hidden]{display:none!important}
+#dockSpace{height:var(--chatH);margin:0 auto 9px;max-width:1030px;position:relative;z-index:7}
+#composer{position:relative;height:100%;width:100%;margin:0 auto}
+#chatForm{height:100%;gap:6px;margin:0}
+#chatForm #chat{height:100%;width:0;min-width:0;border:1px solid #595d83;box-shadow:inset 0 2px #111328;background:#14162a;color:#fff;-webkit-text-fill-color:#fff;caret-color:#fff;padding:0 12px;font-size:16px;font-weight:550;letter-spacing:-.02em}
+#chatForm #chat:focus{border-color:#89e6dd;outline:1px solid #89e6dd}
+#chatForm #chat::placeholder{color:#c5cbe6;-webkit-text-fill-color:#c5cbe6;opacity:1;font-weight:500;font-size:14px}
+#chatForm #sendChat{-webkit-appearance:none;height:100%;min-height:0;display:block;background:#89e6da;box-shadow:inset 0 2px #cefef2,inset 0 -3px #409f9e;color:#19223c;font-size:16px;min-width:69px;font-weight:900}
+#sendChat:active{filter:brightness(.89)}
+#composer.lifted{position:fixed;left:0;right:0;bottom:var(--keyboardGap);background:#242239;height:calc(var(--chatH) + 12px);padding:6px max(var(--gap),env(safe-area-inset-right)) 6px max(var(--gap),env(safe-area-inset-left));box-shadow:0 -2px #343553}
+#composer.lifted #chatForm{max-width:1030px;margin:auto}
+#composer.lifted #chatBox{display:none}
+#fieldFeed.reading{transform:translateY(var(--panY,0px))}
+#game footer{padding-top:9px}
+#game #toast{top:47%}
+@media(max-width:450px){
+ #feedLabel{font-size:13px;min-width:47px;padding:0 7px 0 0;flex-direction:column;gap:1px}
+ #feedInner{gap:8px}
+ #game{--chatH:38px}
+ #liveLines .line{gap:6px}
+}
+@media(max-height:710px){
+ #game{--chatH:35px}
+ #fieldFeed{padding-bottom:3px;padding-top:calc(3px + env(safe-area-inset-top))}
+ #liveLines .line{font-size:13px;line-height:1.25}
+ #dockSpace{margin-bottom:6px}
+ #game footer{padding-top:6px}
+ #game .label{padding:3px 5px;font-size:12px}
+ #game .label i{width:15px;left:-8px;top:-8px;transform:rotate(-18deg)}
+}
+@media(max-height:560px){
+ #game{--chatH:32px;grid-template-rows:auto minmax(0,48fr) auto minmax(0,52fr) auto}
+ #game .label i{display:none}
+ #liveLines .line{padding:0;line-height:16px}
+ #feedInner{min-height:24px}
+ #feedInner #feedLabel{flex-direction:row;gap:4px}
+ #game footer{padding-bottom:max(8px,env(safe-area-inset-bottom))}
+ #game #toast{font-size:12px;top:46%}
+}
+@media(max-height:440px){
+ #liveLines .line:not(:last-child){display:none}
+ #game .label{font-size:11px;padding:1px 3px}
+}
+
 </style></head>
 <body><main id="game">
+<section id="fieldFeed" aria-label="실시간 채팅">
+ <div id="feedInner"><div id="feedLabel"><svg width="19" height="17" viewBox="0 0 20 18" fill="currentColor"><path fill-rule="evenodd" d="M0 1h20v13H8l-5 4v-4H0z M3 6v3h3V6zm5 0v3h3V6zm5 0v3h3V6z"/></svg><span id="feedChannel">전체</span></div>
+ <div id="liveLines" role="log" aria-live="polite" aria-relevant="additions text"><div class="emptyChat">채팅 연결 중…</div></div></div>
+</section>
 <section id="town" aria-label="도시">
 <canvas id="sky"></canvas>
 <header><h1><canvas id="logo" width="112" height="22" aria-label="땅파서 건물주"></canvas></h1>
@@ -188,7 +253,7 @@ html,body,#game,#game *:not(input):not(textarea){-webkit-touch-callout:none;-web
 <nav id="social">
 <button id="profile" aria-label="닉네임과 접속 설정"><b id="dot"></b><span id="who"></span><small id="status"></small></button>
 <button id="raid"><i id="gem"></i><span id="clock"></span></button>
-<button id="talk" type="button" aria-expanded="false" aria-controls="chatBox"><svg width="19" height="17" viewBox="0 0 20 18" fill="currentColor"><path fill-rule="evenodd" d="M0 1h20v13H8l-5 4v-4H0z M3 6v3h3V6zm5 0v3h3V6zm5 0v3h3V6z"/></svg><span id="talktitle">채팅</span></button>
+<button id="talk" type="button" aria-expanded="false" aria-controls="chatBox"><svg width="19" height="17" viewBox="0 0 20 18" fill="currentColor"><path fill-rule="evenodd" d="M0 1h20v13H8l-5 4v-4H0z M3 6v3h3V6zm5 0v3h3V6zm5 0v3h3V6z"/></svg><span id="talktitle">기록</span></button>
 </nav>
 <section id="mine" aria-label="채굴장">
 <canvas id="pit"></canvas>
@@ -196,18 +261,20 @@ html,body,#game,#game *:not(input):not(textarea){-webkit-touch-callout:none;-web
 <div class="panel meter" id="bag"><i data-icon="bag"></i><div><b id="fill"></b><span id="track"><span></span></span></div></div></div>
 <div id="hint"></div>
 </section>
-<footer><div id="controls">
+<footer><div id="dockSpace"><div id="composer">
+ <aside hidden id="chatBox">
+  <div id="chatTop"><strong id="chatHead">채팅 기록</strong><button aria-label="기록 닫기" id="fold">×</button></div>
+  <div id="messages" role="log" aria-label="대화 내용"></div>
+ </aside>
+ <div id="chatNotice" hidden role="status"></div>
+ <form id="chatForm"><input id="chat" type="text" autocapitalize="off" autocorrect="off" spellcheck="false" autocomplete="off" placeholder="전체 채팅 입력" aria-label="채팅 입력" maxlength="96" enterkeyhint="send"><button type="submit" id="sendChat">전송</button></form>
+</div></div>
+<div id="controls">
 <button id="dig" class="action yellow"><i data-icon="pick"></i><span>채굴<small id="diginfo">길게 누르기</small></span></button>
 <button id="sell" class="action green"><i data-icon="crate"></i><span>판매<small id="sellinfo"></small></span></button>
 <button id="build" class="action orange"><i data-icon="tower"></i><span>증축<small id="price"></small></span></button>
 <button id="level" class="action blue"><i data-icon="up"></i><span>강화<small id="lv"></small></span></button>
 </div></footer>
-<div id="preview" aria-live="polite"></div>
-<aside hidden id="chatBox">
-<div id="chatTop"><strong id="chatHead"></strong><button id="peek"></button><button aria-label="채팅 닫기" id="fold">×</button></div>
-<div id="messages" role="log" aria-label="대화 내용"></div>
-<form id="chatForm"><input id="chat" type="text" autocapitalize="off" autocorrect="off" spellcheck="false" autocomplete="off" placeholder="전체 채팅 · 개인정보 주의" aria-label="채팅 입력" maxlength="96" enterkeyhint="send"><button type="submit">전송</button></form>
-</aside>
 <div id="toast" role="status"></div>
 <dialog id="modal"><div id="bar"><h2 id="title"></h2><button id="close" aria-label="닫기">×</button></div><div id="content"></div></dialog>
 </main>
@@ -1284,7 +1351,10 @@ window.openDigRoom = async function({room, onData, onState}){
   for(let [k,p] of waiting)if(Date.now()-p.at>6500){p.resolve?.(false);waiting.delete(k)}
   if(!closed&&!document.hidden&&sock&&sock.readyState<2&&Date.now()-lastIn>28500){state(false);sock.close()}
  },2000);
- setInterval(()=>{if(online&&!document.hidden)get(0)},14500);
+ setInterval(()=>{if(online&&!document.hidden){
+   get(0);
+   if(Date.now()-lastRead>=29000)syncChat()
+  }},14500);
  function pause(){closed=true;clearTimeout(retry);if(online)post({kind:'bye'}).catch(()=>{});setTimeout(()=>{if(closed)sock?.close()},180);state(false)}
  function resume(){if(!closed)return;closed=false;if(sock?.readyState===1){get(0);lastRead=0;syncChat()}else connect()}
  document.addEventListener('visibilitychange',()=>{if(document.hidden)pause();else resume()});
@@ -1301,7 +1371,7 @@ const $el=(tag,cls,text)=>{let el=document.createElement(tag);if(cls)el.classNam
 const roomInput=new URLSearchParams(location.search).get('room')||'';
 const room=/^[A-Z0-9]{4,10}$/.test(roomInput)?roomInput:'public',roomLabel=room==='public'?'전체':room;
 let wire,online=false,attempt=Date.now(),lastPost=0,sendTimer=0,pending=new Map(),peers=new Map(),recentBye=new Map(),slots=[null,null,null],onlineStart=0;
-let posts=[],muted=new Set(s.muted||[]),previewOn=s.previewOn!==false,unread=false,lastChat=0,currentGem=Math.floor(Date.now()/300000),scores=new Map(),raidFinish=0;
+let posts=[],muted=new Set(s.muted||[]),lastChat=0,currentGem=Math.floor(Date.now()/300000),scores=new Map(),raidFinish=0;
 const nick=v=>typeof v==='string'?[...v.normalize('NFC').replace(/[^가-힣ㄱ-ㅎㅏ-ㅣa-zA-Z0-9_]/gu,'')].slice(0,7).join(''):'';
 const tidy=v=>typeof v==='string'?[...v.replace(/[\x00-\x1F\x7F-\x9F\u200b-\u200f\u202a-\u202e\u2066-\u2069]/g,'').trim()].slice(0,96).join(''):'';
 const int=(v,n)=>Number.isSafeInteger(v)&&v>=0&&v<=n?v:0;
@@ -1356,7 +1426,7 @@ function onData(d,id,old){
 }
 function onState(isUp){
  online=isUp;
- if(!$('chatBox').hidden)chatHeading();
+ renderChat();
  if(!isUp){peers.clear();attempt=Date.now()-12000;return}
  onlineStart=Date.now();publish();wire.post({kind:'hello'}).catch(()=>{})
 }
@@ -1440,139 +1510,156 @@ function showProfile(){
 }
 $('profile').onclick=()=>openSheet('profile');
 const chatStarted=Date.now(),chatBox=$('chatBox'),editor=$('chat'),chatLog=$('messages'),talk=$('talk');
-let korean=false,sendingChat=false,chatFrame=0,chatNotice='',chatNoticeUntil=0;
+const liveLines=$('liveLines'),composer=$('composer'),feed=$('fieldFeed');
+let korean=false,sendingChat=false,chatFrame=0,noticeTimer=0,lastFeed='',lastFocusRead=0;
 function chatHeading(msg){
- if(msg){chatNotice=msg;chatNoticeUntil=Date.now()+2400}
- put('chatHead',Date.now()<chatNoticeUntil?chatNotice:roomLabel+' 채팅 · '+(online?(peers.size+1)+'명':'연결 확인 중'))
+ if(msg){
+  const note=$('chatNotice');note.hidden=false;note.textContent=msg;
+  clearTimeout(noticeTimer);noticeTimer=setTimeout(()=>note.hidden=true,3400)
+ }
+ put('chatHead',roomLabel+' 채팅 기록 · '+(online?(peers.size+1)+'명':'연결 확인 중'))
 }
-function chatLine(p,preview=false){
+function chatLine(p,field=false){
  const mine=p.id===myid(),el=$el('div','line'+(mine?' mine':''));
  el.append($el('b','',mine?'나 · '+p.name:p.name));
  if(p.state)el.append($el('span','delivery '+p.state,p.state==='waiting'?'전송 중':'전송 미확인'));
- el.append(document.createTextNode(p.text));
- if(!preview){
-  const when=new Date(p.ts);
-  el.append($el('time','',String(when.getHours()).padStart(2,'0')+':'+String(when.getMinutes()).padStart(2,'0')));
-  if(p.state==='failed'){
-   const retry=$el('button','retryChat','다시 쓰기');retry.type='button';
-   retry.onclick=()=>{
-    if(editor.value&&editor.value!==p.text)return chatHeading('작성 중인 글이 있어요');
-    editor.value=p.text;focusChat()
-   };
-   el.append(retry)
-  }
+ el.append($el('span','words',p.text));
+ if(field){el.title=p.name+' · '+p.text;return el}
+ const when=new Date(p.ts);
+ el.append($el('time','',String(when.getHours()).padStart(2,'0')+':'+String(when.getMinutes()).padStart(2,'0')));
+ if(p.state==='failed'){
+  const retry=$el('button','retryChat','다시 쓰기');retry.type='button';
+  retry.onclick=()=>{
+   if(editor.value&&editor.value!==p.text)return chatHeading('작성 중인 글이 있어요');
+   editor.value=p.text;closeChat();focusChat()
+  };
+  el.append(retry)
  }
  return el
 }
-function renderChat(){
- const t=Date.now(),peek=$('preview');
+function renderChat(incoming){
+ const t=Date.now();
  posts=posts.filter(p=>t-p.ts<3600000).sort((a,b)=>a.ts-b.ts).slice(-100);
  const visible=posts.filter(p=>!muted.has(p.id));
- if(chatBox.hidden){
-  const lines=visible.filter(p=>p.until>t&&(previewOn||p.state)).slice(-3);
-  peek.replaceChildren(...lines.map(p=>chatLine(p,true)));return
+ const recent=visible.slice(-3),key=JSON.stringify([online,s.solo,recent.map(p=>[p.id,p.k,p.state])]);
+ // The game always renders its own feed, including history and our local echo.
+ if(key!==lastFeed){
+  lastFeed=key;
+  put('feedChannel',s.solo?'혼자':room==='public'?'전체':'친구');
+  editor.placeholder=s.solo?'전체 광장에 입장해 채팅하기':(room==='public'?'전체':'친구방')+' 채팅 입력 · 개인정보 주의';
+  editor.readOnly=!!s.solo;put('sendChat',s.solo?'입장':'전송');
+  $('feedInner').classList.toggle('history',recent.length>1);
+  let rows=recent.map(p=>chatLine(p,true));
+  if(!rows.length)rows=[$el('div','emptyChat',s.solo?'혼자 플레이 중이에요':online?'실시간 채팅 · 첫 인사를 건네세요!':'실시간 채팅 연결 중…')];
+  if(incoming&&recent.length&&recent[recent.length-1].k===incoming.k)rows[rows.length-1].classList.add('fresh');
+  liveLines.replaceChildren(...rows)
  }
- chatHeading();put('peek',previewOn?'미리보기 끄기':'미리보기 켜기');
- let bottom=chatLog.scrollHeight-chatLog.scrollTop-chatLog.clientHeight<42;
+ if(chatBox.hidden)return;
+ chatHeading();
+ const bottom=chatLog.scrollHeight-chatLog.scrollTop-chatLog.clientHeight<42;
  chatLog.replaceChildren(...visible.map(p=>chatLine(p)));
- if(!visible.length)chatLog.append($el('div','note','첫 인사를 건네세요! 최근 1시간의 대화를 최대 100개 표시해요.'));
+ if(!visible.length)chatLog.append($el('div','note','최근 1시간의 채팅을 최대 100개 표시해요.'));
  if(bottom)chatLog.scrollTop=chatLog.scrollHeight
-}
-function flashChat(p,ms=8500){
- p.until=Date.now()+ms;
- setTimeout(()=>{if(chatBox.hidden)renderChat()},ms+70)
 }
 function addPost(p,live){
  if(posts.some(row=>row.id===p.id&&(row.k===p.k||(row.text===p.text&&abs(row.ts-p.ts)<650))))return;
- if(live){
-  flashChat(p);
-  if(chatBox.hidden&&p.id!==myid())talk.classList.add('unread')
- }
- posts.push(p);renderChat()
+ posts.push(p);renderChat(live?p:null)
 }
 function settleChat(p,ok){
  if(!p.state||(!ok&&p.state!=='waiting'))return;
  p.state=ok?'':'failed';
  if(!ok){
-  wire?.syncChat();talk.classList.add('unread');
-  if(!editor.value)editor.value=p.text
+  wire?.syncChat();
+  if(!editor.value&&document.activeElement!==editor)editor.value=p.text;
+  chatHeading('전송을 확인하지 못했어요. 입력한 글은 남겨 뒀어요.')
  }
- flashChat(p);renderChat()
+ renderChat()
 }
 function fitChat(){
- if(chatBox.hidden)return;
- const v=window.visualViewport,h=v?.height||innerHeight,shift=max(0,Math.round(innerHeight-h-(v?.offsetTop||0)));
- chatBox.style.bottom=shift+'px';
- if(shift>50)chatBox.style.setProperty('--safeChat','0px');
- else chatBox.style.removeProperty('--safeChat');
- const atEnd=chatLog.scrollHeight-chatLog.scrollTop-chatLog.clientHeight<42;
- chatLog.style.height=min(185,max(0,h-119),max(44,h*.26))+'px';
- if(atEnd)chatLog.scrollTop=chatLog.scrollHeight
+ const v=window.visualViewport,h=v?.height||innerHeight,pan=v?.offsetTop||0;
+ const shift=max(0,round(innerHeight-h-pan)),up=document.activeElement===editor&&(shift>55||pan>35);
+ if(up){
+  composer.style.setProperty('--keyboardGap',shift+'px');
+  feed.style.setProperty('--panY',max(0,round((v?.pageTop??pan)))+'px')
+ }
+ composer.classList.toggle('lifted',up);feed.classList.toggle('reading',up);
+ if(!chatBox.hidden)chatLog.style.height=min(212,max(44,h*.29))+'px'
 }
 function scheduleChatFit(){
- if(chatBox.hidden||chatFrame)return;
+ if(chatFrame)return;
  chatFrame=requestAnimationFrame(()=>{chatFrame=0;fitChat()})
 }
 function focusChat(){
  try{editor.focus({preventScroll:true})}catch{editor.focus()}
- scheduleChatFit();setTimeout(scheduleChatFit,120);setTimeout(scheduleChatFit,400)
 }
 function closeChat(){
- chatBox.hidden=true;talk.setAttribute('aria-expanded','false');editor.blur();korean=false;renderChat()
+ chatBox.hidden=true;talk.setAttribute('aria-expanded','false')
 }
 function openChat(){
  if(s.solo){openSheet('profile');return}
- release();talk.classList.remove('unread');talk.setAttribute('aria-expanded','true');
- chatBox.hidden=false;$('preview').replaceChildren();chatNoticeUntil=0;
- // Keep focus in the original user gesture. Network work must never delay the keyboard.
- focusChat();fitChat();renderChat();chatLog.scrollTop=chatLog.scrollHeight;
+ release();editor.blur();$('chatNotice').hidden=true;
+ talk.setAttribute('aria-expanded','true');chatBox.hidden=false;
+ fitChat();renderChat();chatLog.scrollTop=chatLog.scrollHeight;
  if(online)wire?.syncChat();else wire?.reconnect()
 }
-talk.onclick=openChat;
+talk.onclick=()=>chatBox.hidden?openChat():closeChat();
+liveLines.onclick=()=>{if(posts.length)openChat();else if(s.solo)openSheet('profile');else focusChat()};
 $('fold').onclick=closeChat;
-$('peek').onclick=()=>{previewOn=!previewOn;s.previewOn=previewOn;save();renderChat()};
 window.visualViewport?.addEventListener('resize',scheduleChatFit);
 window.visualViewport?.addEventListener('scroll',scheduleChatFit);
 window.addEventListener('resize',scheduleChatFit);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden){scheduleChatFit();renderChat()}});
-document.addEventListener('pointerdown',e=>{if(!chatBox.hidden&&!chatBox.contains(e.target)&&!talk.contains(e.target))closeChat()},true);
+document.addEventListener('pointerdown',e=>{
+ if(composer.contains(e.target)||talk.contains(e.target))return;
+ if(!chatBox.hidden)closeChat();
+ if(document.activeElement===editor)editor.blur()
+},true);
 editor.oncompositionstart=()=>korean=true;
 editor.oncompositionend=()=>korean=false;
 editor.onblur=()=>{korean=false;scheduleChatFit()};
-editor.onfocus=scheduleChatFit;
+editor.onclick=()=>{if(s.solo)openSheet('profile')};
+editor.onfocus=()=>{
+ release();closeChat();$('chatNotice').hidden=true;
+ scheduleChatFit();setTimeout(scheduleChatFit,120);setTimeout(scheduleChatFit,420);
+ if(s.solo)return;
+ if(!online)wire?.reconnect();else if(Date.now()-lastFocusRead>10000){lastFocusRead=Date.now();wire?.syncChat()}
+};
 editor.onkeydown=e=>{
- if(e.key==='Escape'){closeChat();return}
+ if(e.key==='Escape'){editor.blur();return}
  if(e.key!=='Enter')return;
  e.stopPropagation();
  if(!e.isComposing&&e.keyCode!==229&&!korean){e.preventDefault();submitChat()}
 };
 function submitChat(){
- if(chatBox.hidden||sendingChat)return;
- if(!online||!wire){chatHeading('연결 후 다시 보내세요');wire?.reconnect();return}
+ if(s.solo){openSheet('profile');return}
+ if(sendingChat)return;
+ if(!online||!wire){chatHeading('연결 중이에요. 연결되면 다시 전송해 주세요.');wire?.reconnect();return}
  if(Date.now()-lastChat<900){chatHeading('잠시 후 보내세요');return}
  if(!tidy(editor.value)&&!korean){focusChat();return}
  sendingChat=true;
- // An explicit submit can precede compositionend on a Korean iOS keyboard.
- // End the composition and read its final value on the next event loop turn.
  const composing=korean,initial=editor.value;
  const commit=()=>{
   sendingChat=false;korean=false;
-  if(chatBox.hidden)return;
   const text=tidy(editor.value||initial);
   if(!text)return;
   if(!online||!wire){editor.value=text;chatHeading('연결 후 다시 보내세요');wire?.reconnect();return}
   const t=lastChat=Date.now();
   const p={id:myid(),name:s.nick,text,ts:t,k:wire.newKey(),state:'waiting'};
-  editor.value='';closeChat();addPost(p,true);
+  $('chatNotice').hidden=true;editor.value='';editor.blur();closeChat();addPost(p,true);
   wire.post({kind:'chat',name:p.name,text},p.k).then(ok=>settleChat(p,ok),()=>settleChat(p,false))
  };
  if(composing){editor.blur();setTimeout(commit,0)}else commit()
 }
+// Keep the send target under the finger until submit, even as the keyboard moves.
+$('sendChat').addEventListener('pointerdown',e=>{if(document.activeElement===editor)e.preventDefault()});
 $('chatForm').onsubmit=e=>{e.preventDefault();submitChat()};
 setInterval(()=>{if(!chatBox.hidden)chatHeading()},2800);
-setInterval(renderChat,60000);
+setInterval(()=>renderChat(),30000);
 setInterval(()=>{if(active&&online)publish()},11500);
-
+if(window.ResizeObserver){
+ const watchSize=new ResizeObserver(()=>{if(sky.clientHeight>0&&mine.clientHeight>0)size()});
+ watchSize.observe($('town'));watchSize.observe($('mine'))
+}
 </script>
 <script>// Suppress iOS text magnification only on the game controls, never in an editor.
 (() => {
@@ -1690,5 +1777,5 @@ function watchPatch(){
  document.addEventListener('visibilitychange',check);window.addEventListener('online',check);
 }
 if(!s.solo)openDigRoom({room,onState,onData}).then(w=>{wire=w}).catch(()=>{attempt=0;notify('온라인 연결 실패 · 개인 채굴을 계속할 수 있어요')});
-play();watchPatch();
+play();renderChat();watchPatch();
 </script></body></html>
