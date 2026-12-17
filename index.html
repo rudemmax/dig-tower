@@ -2,7 +2,7 @@
 <html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#1e1a32">
 <!-- 배포할 때마다 dig-release 숫자를 올리면 기존 접속자가 자동으로 업데이트됩니다. -->
-<meta name="dig-release" content="2026121701"><title>땅파서 건물주</title>
+<meta name="dig-release" content="2026121702"><title>땅파서 건물주</title>
 <style>*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
 :root{--ink:#161630;--deep:#282744;--gold:#ffde51;--gap:clamp(8px,1.3vw,20px);--hud:clamp(42px,6.5dvh,62px)}
 body{margin:0;background:var(--ink);font-family:'Malgun Gothic','Apple SD Gothic Neo',system-ui,sans-serif;color:white;font-weight:900;user-select:none;-webkit-user-select:none;overflow:hidden;overscroll-behavior:none;letter-spacing:-.045em}
@@ -127,7 +127,28 @@ body,canvas,button{-webkit-touch-callout:none}button{touch-action:manipulation}
 .line{font-size:15px;line-height:1.45;letter-spacing:-.03em;overflow-wrap:anywhere;word-break:break-word;color:#fff;font-weight:600;padding:4px 8px}
 .line b{color:#7df7d0;margin-right:7px}.line.mine b{color:#ffda58}.line time{color:#b9c1db;font-size:12px;margin-left:8px}
 #preview .line{background:#101126dc;border-radius:6px;max-width:100%;width:max-content;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;box-shadow:0 1px 0 #10112677;margin:0 0 3px}
-#chatBox{position:fixed;left:50%;bottom:0;transform:translateX(-50%);width:min(600px,100%);background:#191933ed;border:2px solid #0e0e22;border-radius:11px 11px 0 0;z-index:8;padding:5px 8px calc(8px + env(safe-area-inset-bottom));box-shadow:inset 0 2px #787498}
+#game{grid-template-columns:minmax(0,1fr)}
+#social,#profile,#who,#raid,#clock,#chatHead,#chatForm{min-width:0}
+#social{padding-left:max(6px,env(safe-area-inset-left));padding-right:max(6px,env(safe-area-inset-right))}
+#social #talk{flex:none;min-width:62px;-webkit-appearance:none;appearance:none}
+#talk>*{pointer-events:none}
+#clock,#chatHead{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#chatBox[hidden]{display:none!important}
+#chatBox{position:fixed;left:0;right:0;bottom:0;margin:0 auto;width:min(600px,100%);background:#191933fa;border:2px solid #0e0e22;border-radius:11px 11px 0 0;z-index:8;padding:5px max(8px,env(safe-area-inset-right)) calc(8px + var(--safeChat,env(safe-area-inset-bottom))) max(8px,env(safe-area-inset-left));box-shadow:inset 0 2px #787498}
+#chatForm #chat{flex:1 1 0%;font-size:16px;letter-spacing:0;-webkit-text-fill-color:#191933;caret-color:#162344;border-radius:7px}
+#chatForm button{min-height:42px;flex:none}
+#chatBox button{-webkit-appearance:none;appearance:none}
+#chatBox #messages{touch-action:pan-y}
+#chatBox #messages *{touch-action:pan-y}
+#chatBox #fold{min-width:35px}
+#chatBox #peek{font-weight:700}
+#preview{width:calc(100% - 2 * var(--gap));left:max(var(--gap),env(safe-area-inset-left));top:calc(var(--hud) + max(var(--gap),env(safe-area-inset-top)) + 8px);isolation:isolate}
+#preview .line{display:block;width:fit-content;max-width:100%;white-space:normal;overflow-wrap:anywhere;line-height:20px;max-height:48px;background:#11122bf2;box-shadow:0 2px #12112880,inset 0 1px #ffffff28}
+#preview .line.mine{border-left:3px solid #ffda58}
+.line .delivery{font-size:12px;letter-spacing:0;color:#ffdf8a;margin-right:6px}
+.line .delivery.failed{color:#ffaaa8}
+.line .retryChat{font-size:13px;border:0;color:#fff0bd;background:#494260;border-radius:6px;padding:6px 8px;margin-left:5px}
+@media(max-width:375px){#chatTop{gap:3px;font-size:14px}#chatTop #peek{font-size:12px}#chatForm button{padding:0 10px}}
 #chatTop,#chatForm{display:flex;align-items:center;gap:7px}
 #chatTop{height:34px}#chatTop strong{margin-right:auto;color:#91f4dc}#chatTop #fold{font-size:24px}
 #chatTop #peek{font-size:13px;color:#e2e2f9}
@@ -167,7 +188,7 @@ html,body,#game,#game *:not(input):not(textarea){-webkit-touch-callout:none;-web
 <nav id="social">
 <button id="profile" aria-label="닉네임과 접속 설정"><b id="dot"></b><span id="who"></span><small id="status"></small></button>
 <button id="raid"><i id="gem"></i><span id="clock"></span></button>
-<button id="talk"><svg width="19" height="17" viewBox="0 0 20 18" fill="currentColor"><path fill-rule="evenodd" d="M0 1h20v13H8l-5 4v-4H0z M3 6v3h3V6zm5 0v3h3V6zm5 0v3h3V6z"/></svg><span id="talktitle">채팅</span></button>
+<button id="talk" type="button" aria-expanded="false" aria-controls="chatBox"><svg width="19" height="17" viewBox="0 0 20 18" fill="currentColor"><path fill-rule="evenodd" d="M0 1h20v13H8l-5 4v-4H0z M3 6v3h3V6zm5 0v3h3V6zm5 0v3h3V6z"/></svg><span id="talktitle">채팅</span></button>
 </nav>
 <section id="mine" aria-label="채굴장">
 <canvas id="pit"></canvas>
@@ -184,8 +205,8 @@ html,body,#game,#game *:not(input):not(textarea){-webkit-touch-callout:none;-web
 <div id="preview" aria-live="polite"></div>
 <aside hidden id="chatBox">
 <div id="chatTop"><strong id="chatHead"></strong><button id="peek"></button><button aria-label="채팅 닫기" id="fold">×</button></div>
-<div id="messages"></div>
-<form id="chatForm"><input id="chat" autocomplete="off" placeholder="전체 채팅 · 개인정보 주의" aria-label="채팅 입력" maxlength="96" enterkeyhint="send"><button type="submit">전송</button></form>
+<div id="messages" role="log" aria-label="대화 내용"></div>
+<form id="chatForm"><input id="chat" type="text" autocapitalize="off" autocorrect="off" spellcheck="false" autocomplete="off" placeholder="전체 채팅 · 개인정보 주의" aria-label="채팅 입력" maxlength="96" enterkeyhint="send"><button type="submit">전송</button></form>
 </aside>
 <div id="toast" role="status"></div>
 <dialog id="modal"><div id="bar"><h2 id="title"></h2><button id="close" aria-label="닫기">×</button></div><div id="content"></div></dialog>
@@ -1195,17 +1216,21 @@ window.openDigRoom = async function({room, onData, onState}){
  const pub=await crypto.subtle.exportKey('raw',keys.publicKey), pk=b64(pub);
  const getid=async b=>hex(new Uint8Array(await crypto.subtle.digest('SHA-256',b)).slice(0,10));
  const id=await getid(pub), cache=new Map(),waiting=new Map(),seen=new Set();
- let sock,retry,online=false,lastIn=0,retries=0,closed=false,stamp=0;
+ let sock,retry,online=false,lastIn=0,retries=0,closed=false,stamp=0,lastRead=0;
+ const newKey=()=>hex(makeBytes(9));
+ function syncChat(){
+  if(!closed&&sock?.readyState===1&&!document.hidden&&Date.now()-lastRead>3500){lastRead=Date.now();get(1)}
+ }
  function state(x){if(x!==online){online=x;onState(x)}}
  function send(data,key){
    if(!sock||sock.readyState!==1||sock.bufferedAmount>65536)return false;
    sock.send(JSON.stringify({'#':key,...data}));return true
  }
  function get(i){let k=hex(makeBytes(8));waiting.set(k,{get:i,at:Date.now()});send({get:{'#':souls[i]}},k)}
- async function post(obj){
+ async function post(obj,chatKey){
    if(!online)return false;
    const n=obj.kind==='chat'?1:obj.kind==='status'?0:2;
-   let ts=stamp=Math.max(stamp+1,Date.now()),k=hex(makeBytes(9)),slot=n===0?'p'+id.substring(0,4):n===1?'c'+(parseInt(k.slice(-4),16)%240):'e'+id.substring(0,4);
+   let ts=stamp=Math.max(stamp+1,Date.now()),k=n===1&&chatKey?chatKey:newKey(),slot=n===0?'p'+id.substring(0,4):n===1?'c'+(parseInt(k.slice(-4),16)%240):'e'+id.substring(0,4);
    const message=JSON.stringify({...obj,ns,ts,k}), sig=b64(await crypto.subtle.sign(alg,keys.privateKey,enc.encode(message)));
    const node={_:{'#':souls[n],'>':{[slot]:ts}},[slot]:JSON.stringify([pk,sig,message])};
    if(!send({put:{[souls[n]]:node}},k))return false;
@@ -1250,7 +1275,7 @@ window.openDigRoom = async function({room, onData, onState}){
   if(sock&&sock.readyState<2)return;
   clearTimeout(retry);
   let w=sock=new WebSocket('wss://gunx.pages.dev/gun');lastIn=Date.now();
-  w.onopen=()=>{if(w===sock){get(0);get(1)}};
+  w.onopen=()=>{if(w===sock){get(0);lastRead=0;syncChat();setTimeout(()=>{if(w===sock&&w.readyState===1&&!closed&&!online)get(0)},4500)}};
   w.onmessage=e=>{if(w===sock)receive(e)};
   w.onerror=()=>w.close();
   w.onclose=()=>{if(w!==sock)return;state(false);clearTimeout(retry);retry=setTimeout(connect,Math.min(16000,1000*2**Math.min(retries++,4))+Math.random()*350)}
@@ -1261,11 +1286,14 @@ window.openDigRoom = async function({room, onData, onState}){
  },2000);
  setInterval(()=>{if(online&&!document.hidden)get(0)},14500);
  function pause(){closed=true;clearTimeout(retry);if(online)post({kind:'bye'}).catch(()=>{});setTimeout(()=>{if(closed)sock?.close()},180);state(false)}
- function resume(){if(!closed)return;closed=false;if(sock?.readyState===1){get(0);get(1)}else connect()}
+ function resume(){if(!closed)return;closed=false;if(sock?.readyState===1){get(0);lastRead=0;syncChat()}else connect()}
  document.addEventListener('visibilitychange',()=>{if(document.hidden)pause();else resume()});
  addEventListener('pagehide',pause);addEventListener('pageshow',resume);addEventListener('online',connect);
  if(document.hidden)closed=true;else connect();
- return {post,id,reconnect(){if(!online){sock?.close();connect()}}}
+ return {post,id,newKey,syncChat,reconnect(){
+  if(closed||document.hidden)return;
+  if(sock?.readyState===1){if(!online)get(0);syncChat()}else connect()
+ }}
 }
 </script>
 <script>'use strict';
@@ -1302,10 +1330,13 @@ function onData(d,id,old){
  if(d.kind==='bye'){recentBye.set(id,d.ts);if((peers.get(id)?.ts||0)<d.ts)peers.delete(id);return}
  if(d.kind==='hello'){if(Date.now()-lastPost>800)broadcastSoon();return}
  if(d.kind==='chat'){
-  if(id===myid()&&!old)return;
+  if(id===myid()){
+   const local=posts.find(row=>row.id===id&&row.k===d.k);
+   if(local){settleChat(local,true);return}
+  }
   const name=nick(d.name),text=tidy(d.text);
   if(!name||!text||muted.has(id)||posts.some(x=>x.id===id&&abs(x.ts-d.ts)<620))return;
-  addPost({id,name,text,ts:d.ts,k:d.k},!old);return
+  addPost({id,name,text,ts:d.ts,k:d.k},!old||(d.ts>=chatStarted&&Date.now()-d.ts<15000));return
  }
  if(d.to!==myid()||!peers.has(id)||muted.has(id)||abs(Date.now()-d.ts)>9500)return;
  if(d.kind==='attack'){
@@ -1325,6 +1356,7 @@ function onData(d,id,old){
 }
 function onState(isUp){
  online=isUp;
+ if(!$('chatBox').hidden)chatHeading();
  if(!isUp){peers.clear();attempt=Date.now()-12000;return}
  onlineStart=Date.now();publish();wire.post({kind:'hello'}).catch(()=>{})
 }
@@ -1407,54 +1439,137 @@ function showProfile(){
  }
 }
 $('profile').onclick=()=>openSheet('profile');
+const chatStarted=Date.now(),chatBox=$('chatBox'),editor=$('chat'),chatLog=$('messages'),talk=$('talk');
+let korean=false,sendingChat=false,chatFrame=0,chatNotice='',chatNoticeUntil=0;
+function chatHeading(msg){
+ if(msg){chatNotice=msg;chatNoticeUntil=Date.now()+2400}
+ put('chatHead',Date.now()<chatNoticeUntil?chatNotice:roomLabel+' 채팅 · '+(online?(peers.size+1)+'명':'연결 확인 중'))
+}
 function chatLine(p,preview=false){
- let el=$el('div','line'+(p.id===myid()?' mine':''));
- el.append($el('b','',p.name),document.createTextNode(p.text));
- if(!preview)el.append($el('time','',new Date(p.ts).toLocaleTimeString('ko-KR',{hour:'2-digit',minute:'2-digit',hour12:false})));
+ const mine=p.id===myid(),el=$el('div','line'+(mine?' mine':''));
+ el.append($el('b','',mine?'나 · '+p.name:p.name));
+ if(p.state)el.append($el('span','delivery '+p.state,p.state==='waiting'?'전송 중':'전송 미확인'));
+ el.append(document.createTextNode(p.text));
+ if(!preview){
+  const when=new Date(p.ts);
+  el.append($el('time','',String(when.getHours()).padStart(2,'0')+':'+String(when.getMinutes()).padStart(2,'0')));
+  if(p.state==='failed'){
+   const retry=$el('button','retryChat','다시 쓰기');retry.type='button';
+   retry.onclick=()=>{
+    if(editor.value&&editor.value!==p.text)return chatHeading('작성 중인 글이 있어요');
+    editor.value=p.text;focusChat()
+   };
+   el.append(retry)
+  }
+ }
  return el
 }
 function renderChat(){
- let t=Date.now(),history=$('messages'),peek=$('preview');
+ const t=Date.now(),peek=$('preview');
  posts=posts.filter(p=>t-p.ts<3600000).sort((a,b)=>a.ts-b.ts).slice(-100);
  const visible=posts.filter(p=>!muted.has(p.id));
- if($('chatBox').hidden){peek.replaceChildren(...(previewOn?visible.filter(p=>p.until>t).slice(-3).map(p=>chatLine(p,true)):[]));return}
- put('chatHead',roomLabel+' 채팅 · '+(online?(peers.size+1)+'명':'연결 확인 중'));put('peek',previewOn?'미리보기 끄기':'미리보기 켜기');
- let bottom=history.scrollHeight-history.scrollTop-history.clientHeight<42;
- history.replaceChildren(...visible.map(p=>chatLine(p)));
- if(!visible.length)history.append($el('div','note','첫 인사를 건네세요! 최근 1시간의 대화를 최대 100개 표시해요.'));
- if(bottom)history.scrollTop=history.scrollHeight
+ if(chatBox.hidden){
+  const lines=visible.filter(p=>p.until>t&&(previewOn||p.state)).slice(-3);
+  peek.replaceChildren(...lines.map(p=>chatLine(p,true)));return
+ }
+ chatHeading();put('peek',previewOn?'미리보기 끄기':'미리보기 켜기');
+ let bottom=chatLog.scrollHeight-chatLog.scrollTop-chatLog.clientHeight<42;
+ chatLog.replaceChildren(...visible.map(p=>chatLine(p)));
+ if(!visible.length)chatLog.append($el('div','note','첫 인사를 건네세요! 최근 1시간의 대화를 최대 100개 표시해요.'));
+ if(bottom)chatLog.scrollTop=chatLog.scrollHeight
+}
+function flashChat(p,ms=8500){
+ p.until=Date.now()+ms;
+ setTimeout(()=>{if(chatBox.hidden)renderChat()},ms+70)
 }
 function addPost(p,live){
- if(posts.some(row=>row.k===p.k||(p.id===row.id&&row.text===p.text&&abs(row.ts-p.ts)<650)))return;
- if(live){p.until=Date.now()+6000;if($('chatBox').hidden&&p.id!==myid())$('talk').classList.add('unread');setTimeout(()=>{if($('chatBox').hidden)renderChat()},6070)}
+ if(posts.some(row=>row.id===p.id&&(row.k===p.k||(row.text===p.text&&abs(row.ts-p.ts)<650))))return;
+ if(live){
+  flashChat(p);
+  if(chatBox.hidden&&p.id!==myid())talk.classList.add('unread')
+ }
  posts.push(p);renderChat()
 }
-function fitChat(){
- const v=window.visualViewport;if(!v||$('chatBox').hidden)return;
- $('chatBox').style.bottom=max(0,innerHeight-v.offsetTop-v.height)+'px';$('messages').style.height=min(185,max(50,v.height*.26))+'px'
+function settleChat(p,ok){
+ if(!p.state||(!ok&&p.state!=='waiting'))return;
+ p.state=ok?'':'failed';
+ if(!ok){
+  wire?.syncChat();talk.classList.add('unread');
+  if(!editor.value)editor.value=p.text
+ }
+ flashChat(p);renderChat()
 }
-function closeChat(){$('chatBox').hidden=true;$('chat').blur();renderChat()}
-$('talk').onclick=()=>{
+function fitChat(){
+ if(chatBox.hidden)return;
+ const v=window.visualViewport,h=v?.height||innerHeight,shift=max(0,Math.round(innerHeight-h-(v?.offsetTop||0)));
+ chatBox.style.bottom=shift+'px';
+ if(shift>50)chatBox.style.setProperty('--safeChat','0px');
+ else chatBox.style.removeProperty('--safeChat');
+ const atEnd=chatLog.scrollHeight-chatLog.scrollTop-chatLog.clientHeight<42;
+ chatLog.style.height=min(185,max(0,h-119),max(44,h*.26))+'px';
+ if(atEnd)chatLog.scrollTop=chatLog.scrollHeight
+}
+function scheduleChatFit(){
+ if(chatBox.hidden||chatFrame)return;
+ chatFrame=requestAnimationFrame(()=>{chatFrame=0;fitChat()})
+}
+function focusChat(){
+ try{editor.focus({preventScroll:true})}catch{editor.focus()}
+ scheduleChatFit();setTimeout(scheduleChatFit,120);setTimeout(scheduleChatFit,400)
+}
+function closeChat(){
+ chatBox.hidden=true;talk.setAttribute('aria-expanded','false');editor.blur();korean=false;renderChat()
+}
+function openChat(){
  if(s.solo){openSheet('profile');return}
- release();$('talk').classList.remove('unread');$('chatBox').hidden=false;$('preview').replaceChildren();fitChat();renderChat();$('messages').scrollTop=$('messages').scrollHeight;$('chat').focus({preventScroll:true})
-};
+ release();talk.classList.remove('unread');talk.setAttribute('aria-expanded','true');
+ chatBox.hidden=false;$('preview').replaceChildren();chatNoticeUntil=0;
+ // Keep focus in the original user gesture. Network work must never delay the keyboard.
+ focusChat();fitChat();renderChat();chatLog.scrollTop=chatLog.scrollHeight;
+ if(online)wire?.syncChat();else wire?.reconnect()
+}
+talk.onclick=openChat;
 $('fold').onclick=closeChat;
 $('peek').onclick=()=>{previewOn=!previewOn;s.previewOn=previewOn;save();renderChat()};
-window.visualViewport?.addEventListener('resize',fitChat);window.visualViewport?.addEventListener('scroll',fitChat);
-document.addEventListener('pointerdown',e=>{if(!$('chatBox').hidden&&!$('chatBox').contains(e.target)&&!$('talk').contains(e.target))closeChat()},true);
-let korean=false;$('chat').oncompositionstart=()=>korean=true;$('chat').oncompositionend=()=>korean=false;
-$('chat').onkeydown=e=>{if(e.key==='Escape')closeChat();if(e.key==='Enter'&&(e.isComposing||korean))e.stopPropagation()};
-$('chatForm').onsubmit=async e=>{
- e.preventDefault();let input=$('chat'),text=tidy(input.value);
- if(korean||!text)return;
- if(!online){put('chatHead','연결 후 다시 보내세요');wire?.reconnect();return}
- if(Date.now()-lastChat<900){put('chatHead','잠시 후 보내세요');return}
- lastChat=Date.now();let name=s.nick;input.value='';closeChat();
- let ok=await wire.post({kind:'chat',name,text}).catch(()=>false);
- if(ok)addPost({name,text,id:myid(),ts:lastChat,k:'local'+lastChat},true);
- else{if(!input.value)input.value=text;notify('전송 실패 · 채팅에서 다시 보내세요')}
+window.visualViewport?.addEventListener('resize',scheduleChatFit);
+window.visualViewport?.addEventListener('scroll',scheduleChatFit);
+window.addEventListener('resize',scheduleChatFit);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden){scheduleChatFit();renderChat()}});
+document.addEventListener('pointerdown',e=>{if(!chatBox.hidden&&!chatBox.contains(e.target)&&!talk.contains(e.target))closeChat()},true);
+editor.oncompositionstart=()=>korean=true;
+editor.oncompositionend=()=>korean=false;
+editor.onblur=()=>{korean=false;scheduleChatFit()};
+editor.onfocus=scheduleChatFit;
+editor.onkeydown=e=>{
+ if(e.key==='Escape'){closeChat();return}
+ if(e.key!=='Enter')return;
+ e.stopPropagation();
+ if(!e.isComposing&&e.keyCode!==229&&!korean){e.preventDefault();submitChat()}
 };
-setInterval(()=>{if(!$('chatBox').hidden){put('chatHead',roomLabel+' 채팅 · '+(online?(peers.size+1)+'명':'연결 확인 중'))}},3000);
+function submitChat(){
+ if(chatBox.hidden||sendingChat)return;
+ if(!online||!wire){chatHeading('연결 후 다시 보내세요');wire?.reconnect();return}
+ if(Date.now()-lastChat<900){chatHeading('잠시 후 보내세요');return}
+ if(!tidy(editor.value)&&!korean){focusChat();return}
+ sendingChat=true;
+ // An explicit submit can precede compositionend on a Korean iOS keyboard.
+ // End the composition and read its final value on the next event loop turn.
+ const composing=korean,initial=editor.value;
+ const commit=()=>{
+  sendingChat=false;korean=false;
+  if(chatBox.hidden)return;
+  const text=tidy(editor.value||initial);
+  if(!text)return;
+  if(!online||!wire){editor.value=text;chatHeading('연결 후 다시 보내세요');wire?.reconnect();return}
+  const t=lastChat=Date.now();
+  const p={id:myid(),name:s.nick,text,ts:t,k:wire.newKey(),state:'waiting'};
+  editor.value='';closeChat();addPost(p,true);
+  wire.post({kind:'chat',name:p.name,text},p.k).then(ok=>settleChat(p,ok),()=>settleChat(p,false))
+ };
+ if(composing){editor.blur();setTimeout(commit,0)}else commit()
+}
+$('chatForm').onsubmit=e=>{e.preventDefault();submitChat()};
+setInterval(()=>{if(!chatBox.hidden)chatHeading()},2800);
 setInterval(renderChat,60000);
 setInterval(()=>{if(active&&online)publish()},11500);
 
@@ -1560,7 +1675,7 @@ function watchPatch(){
  function refresh(){
   if(!nextPatch||document.hidden||!navigator.onLine||!writable)return;
   if(!promptAt){promptAt=Date.now();notify('새 패치 도착! 저장 후 자동으로 새로고침해요',4);return}
-  if(Date.now()-promptAt<4500||mode==='profile'||!$('chatBox').hidden||korean||document.activeElement?.tagName==='INPUT'||pending.size||Date.now()-lastChat<6700)return;
+  if(Date.now()-promptAt<4500||mode==='profile'||!$('chatBox').hidden||korean||sendingChat||posts.some(p=>p.state==='waiting')||document.activeElement?.tagName==='INPUT'||pending.size||Date.now()-lastChat<6700)return;
   if(held||downBuild||period)return;
   release();save();if(!writable)return;
   try{
